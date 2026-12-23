@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-sbuild"
+tier = 2
+stability = "scaffold"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "Clean-room Debian package chroot builder for SigmaOS"
+upstream = []
+
+[contract]
+provides = ["sbuild","chroot-builder"]
+depends_on = []
+
+[maturity]
+status = "Scaffold"
+test_evidence = "Compiles and passes AAA unit tests"
+next_milestone = "Hardware and runtime integration"
