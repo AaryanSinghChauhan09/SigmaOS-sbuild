@@ -200,3 +200,23 @@ pub fn plan_to_json(plan: &BuildPlan) -> String {
         cmd_items.join(",")
     )
 }
+
+impl BuildPlan {
+    /// Render the plan as an executable POSIX shell script: env exports
+    /// followed by the quoted command. Suitable for `sh -n` validation
+    /// or manual review before a real chroot run.
+    pub fn to_shell_script(&self) -> String {
+        let mut out = String::from("#!/bin/sh\nset -eu\n");
+        for (k, v) in &self.env {
+            out.push_str(&format!("export {k}='{}'\n", v.replace('\'', "'\\''")));
+        }
+        let cmd = self
+            .command
+            .iter()
+            .map(|c| format!("'{}'", c.replace('\'', "'\\''")))
+            .collect::<Vec<_>>()
+            .join(" ");
+        out.push_str(&format!("{cmd}\n"));
+        out
+    }
+}

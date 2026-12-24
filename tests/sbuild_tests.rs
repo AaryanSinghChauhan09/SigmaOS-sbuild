@@ -76,3 +76,29 @@ fn plan_build_rejects_path_traversal_and_bad_ext_aaa() {
         Err(SbuildError::InvalidDscPath(_, _))
     ));
 }
+
+#[test]
+fn shell_script_renders_env_and_quoted_command_aaa() {
+    // Arrange
+    let spec = sigmaos_sbuild_lib::BuildSpec {
+        suite: "trixie".into(),
+        arch: "amd64".into(),
+        dsc_path: "pkg.dsc".into(),
+        backend: sigmaos_sbuild_lib::ChrootBackend::Unshare,
+        jobs: 2,
+        source_date_epoch: 42,
+        nocheck: true,
+        dry_run: true,
+    };
+    let plan = sigmaos_sbuild_lib::plan_build(&spec).unwrap();
+
+    // Act
+    let script = plan.to_shell_script();
+
+    // Assert
+    assert!(script.starts_with("#!/bin/sh\nset -eu\n"));
+    assert!(script.contains("export SOURCE_DATE_EPOCH='42'"));
+    assert!(script.contains("export DEB_BUILD_OPTIONS='parallel=2 nocheck'"));
+    assert!(script.contains("'sbuild' '--chroot-mode' 'unshare'"));
+    assert!(script.trim_end().ends_with("'pkg.dsc'"));
+}

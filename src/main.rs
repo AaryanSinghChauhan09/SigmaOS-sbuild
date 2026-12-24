@@ -9,7 +9,7 @@ use std::process::ExitCode;
 fn print_help() {
     println!(
         "sigmaos-sbuild 0.1.0 — Clean-room package chroot builder\n\
-         Usage: sigmaos-sbuild [--suite SUITE] [--arch ARCH] [--backend unshare|schroot] [--jobs N] [--epoch TS] [--nocheck] [--dry-run] [--json] <FILE.dsc>"
+         Usage: sigmaos-sbuild [--suite SUITE] [--arch ARCH] [--backend unshare|schroot] [--jobs N] [--epoch TS] [--nocheck] [--dry-run] [--execute] [--json|--script] <FILE.dsc>"
     );
 }
 
@@ -28,6 +28,7 @@ fn main() -> ExitCode {
     let mut nocheck = false;
     let mut dry_run = true;
     let mut json = false;
+    let mut script = false;
     let mut dsc: Option<PathBuf> = None;
 
     let mut i = 0;
@@ -85,6 +86,7 @@ fn main() -> ExitCode {
             "--dry-run" => dry_run = true,
             "--execute" => dry_run = false,
             "--json" => json = true,
+            "--script" => script = true,
             other if !other.starts_with('-') => dsc = Some(PathBuf::from(other)),
             other => {
                 eprintln!("error: unknown flag '{other}'");
@@ -114,6 +116,8 @@ fn main() -> ExitCode {
         Ok(plan) => {
             if json {
                 println!("{}", plan_to_json(&plan));
+            } else if script {
+                print!("{}", plan.to_shell_script());
             } else {
                 println!("chroot: {}", plan.chroot_name);
                 println!("command: {}", plan.command.join(" "));
