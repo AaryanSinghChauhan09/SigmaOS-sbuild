@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-sbuild
 - **Description:** Clean-room Debian package chroot builder for SigmaOS
-- **Implementation:** Rust — 3 source file(s), ~408 LOC
-- **Language:** rust · **Maturity:** Scaffold
+- **Implementation:** Rust — 3 source file(s), ~458 LOC
+- **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore: scaffold SigmaOS-sbuild component (2026-12-23)
-- **Working tree:** 12 uncommitted change(s)
+- **Last commit:** Add --script shell rendering for build plans (2026-12-24)
+- **Working tree:** clean
 
 ## Connection status
 
@@ -25,11 +25,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `Scaffold`
+- **Declared maturity:** `Beta`
 - **Next milestone:** Hardware and runtime integration
-- **Test evidence:** Compiles and passes AAA unit tests
+- **Test evidence:** cargo test: 4 AAA tests (suite/arch/dsc validation, plan determinism, shell-script rendering); cargo clippy -D warnings clean; cargo fmt --check clean
 - Declared next milestone: Hardware and runtime integration
-- Implement the declared `[contract] provides` surface with real, tested code — no placeholders (see AGENTS.md).
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
