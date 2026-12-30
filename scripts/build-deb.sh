@@ -74,7 +74,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: libc6
-Description: SigmaOS-sbuild
+Description: Clean-room Debian package chroot builder for SigmaOS
  SigmaOS-sbuild — Clean-room Debian package chroot builder for SigmaOS.
 CTL
 
