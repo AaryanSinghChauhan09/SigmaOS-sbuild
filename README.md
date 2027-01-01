@@ -3,7 +3,7 @@
 - **Description:** Clean-room Debian package chroot builder for SigmaOS
 - **Language:** rust · **Maturity:** Beta
 - **Implementation:** Rust crate — 2 source file(s), ~714 non-empty LOC
-- **Tests:** `tests/` present
+- **Tests:** `tests/` present · ships a `.deb` via `scripts/build-deb.sh`
 - **Provides:** `sbuild`, `chroot-builder`
 
 ## Next milestone
@@ -20,6 +20,11 @@ cargo test: 4 AAA tests (suite/arch/dsc validation, plan determinism, shell-scri
 cargo build --release
 cargo run --release --
 # or install: cargo install --path .
+```
+
+```sh
+scripts/build-deb.sh        # emits ./<pkg>_<ver>_*.deb
+sudo apt install ./*.deb      # Debian-track install
 ```
 
 ## What's next
