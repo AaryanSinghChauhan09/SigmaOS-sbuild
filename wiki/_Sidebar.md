@@ -1,6 +1,7 @@
 ## SigmaOS-sbuild
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-sbuild — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-sbuild — Regression Matrix
 - [SBUILD_Wiki](SBUILD_Wiki.md) — SigmaOS-sbuild Component Wiki
 - [SIGMAOS-SBUILD_Wiki](SIGMAOS-SBUILD_Wiki.md) — SigmaOS-SigmaOS-sbuild Component Wiki
